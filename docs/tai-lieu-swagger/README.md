@@ -66,3 +66,21 @@ Thư mục này chứa tài liệu OpenAPI / Swagger API cho hệ thống SWP391
 | `GET` | `/api/v1/notifications` | `Bearer JWT` (chính chủ) | Danh sách thông báo của tài khoản, lọc theo loại/trạng thái (Màn S21 – Task S1-07) |
 | `PATCH` | `/api/v1/notifications/:id/read` | `Bearer JWT` (chính chủ) | Đánh dấu một thông báo thuộc tài khoản hiện tại là đã đọc (Màn S21 – Task S1-20) |
 | `PATCH` | `/api/v1/notifications/read` | `Bearer JWT` (chính chủ) | Đánh dấu nhiều thông báo thuộc tài khoản hiện tại là đã đọc (Màn S21 – Task S1-20) |
+
+### 8. Payments & Invoices (Thanh toán & Hóa đơn)
+| Method | Path | Xác thực / Quyền | Mô tả |
+| --- | --- | --- | --- |
+| `GET` | `/api/v1/payments/invoices/:id` | `Bearer JWT` · `invoice.read_own` hoặc `invoice.read_all` | Xem chi tiết hóa đơn và các lần thanh toán; hội viên chỉ xem hóa đơn của mình (Task S1-21) |
+
+### 9. Rooms (Phòng tập)
+| Method | Path | Xác thực / Quyền | Mô tả |
+| --- | --- | --- | --- |
+| `GET` | `/api/v1/rooms` | `Bearer JWT` · `room.read` | Danh sách phòng, lọc theo tên và trạng thái hoạt động |
+| `POST` | `/api/v1/rooms` | `Bearer JWT` · `room.create` | Tạo phòng tập thuộc loại phòng đang hoạt động (Task S1-22) |
+| `PUT` | `/api/v1/rooms/:id` | `Bearer JWT` · `room.update` | Sửa thông tin phòng; kiểm tra sức chứa và lớp đang sử dụng (Task S1-22) |
+| `DELETE` | `/api/v1/rooms/:id` | `Bearer JWT` · `room.delete` | Ngừng hoạt động phòng, không xóa dữ liệu; bị chặn nếu còn lớp sắp học (Task S1-22) |
+
+### 10. Classes (Lớp học)
+| Method | Path | Xác thực / Quyền | Mô tả |
+| --- | --- | --- | --- |
+| `DELETE` | `/api/v1/classes/:id` | `Bearer JWT` · `class.delete` | Hủy lớp, các buổi/lượt đăng ký liên quan, xử lý bồi hoàn và thông báo hội viên (Màn S25 – Task S1-23) |
